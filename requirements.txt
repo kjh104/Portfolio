@@ -2,7 +2,5 @@ yfinance
 pandas
 numpy
 matplotlib
-seaborn
-scipy
 jupyter
 pytest

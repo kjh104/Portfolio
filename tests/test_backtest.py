@@ -2,7 +2,7 @@
 
 import pandas as pd
 
-from src.analysis.backtest import run_backtest
+from src.analysis.backtest import run_backtest, run_backtest_by_period
 
 
 def test_run_backtest_returns_expected_columns_and_index():
@@ -36,3 +36,17 @@ def test_run_backtest_higher_crypto_weight_increases_volatility():
     }
     result = run_backtest(returns_df, portfolios, periods_per_year=252)
     assert result.loc["high", "Volatility"] > result.loc["low", "Volatility"]
+
+
+def test_run_backtest_by_period_splits_into_two_halves():
+    returns_df = pd.DataFrame({
+        "SPY": [0.01, -0.01, 0.02, 0.00, 0.01, 0.00, 0.01, -0.02],
+        "BTC": [0.05, -0.04, 0.03, -0.02, 0.06, -0.01, 0.02, 0.01],
+        "ETH": [0.04, -0.03, 0.02, -0.01, 0.05, -0.02, 0.03, 0.00],
+    })
+    portfolios = {"A": {"SPY": 1.0, "BTC": 0.0, "ETH": 0.0}}
+    result = run_backtest_by_period(returns_df, portfolios, periods_per_year=252)
+
+    assert set(result.keys()) == {"first_half", "second_half"}
+    assert list(result["first_half"].index) == ["A"]
+    assert list(result["second_half"].index) == ["A"]

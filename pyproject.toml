@@ -8,8 +8,6 @@ dependencies = [
     "pandas",
     "numpy",
     "matplotlib",
-    "seaborn",
-    "scipy",
 ]
 
 [tool.setuptools.packages.find]
