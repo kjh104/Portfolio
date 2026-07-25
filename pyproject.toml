@@ -1,0 +1,20 @@
+[project]
+name = "sp500-crypto-portfolio"
+version = "0.1.0"
+description = "S&P 500 + BTC/ETH 편입 포트폴리오의 위험 대비 수익률 분석"
+requires-python = ">=3.10"
+dependencies = [
+    "yfinance",
+    "pandas",
+    "numpy",
+    "matplotlib",
+    "seaborn",
+    "scipy",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"

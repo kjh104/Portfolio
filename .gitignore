@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data (raw/processed price data — re-downloadable, not committed)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Outputs — 커밋함 (인턴 제출용: 결과 차트/리포트는 GitHub에서 바로 보여야 함)
+
+# Env
+.env
