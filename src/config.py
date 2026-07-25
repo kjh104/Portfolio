@@ -1,7 +1,7 @@
 """프로젝트 공통 설정값 (티커, 분석 기간, 무위험이자율, 크립토 편입 비중 시나리오)."""
 
 # 분석 대상 티커
-SP500_TICKER = "^GSPC"
+SP500_TICKER = "SPY"
 BTC_TICKER = "BTC-USD"
 ETH_TICKER = "ETH-USD"
 
