@@ -1,20 +1,29 @@
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
 .venv/
 venv/
+env/
+ENV/
 *.egg-info/
 
-# Jupyter
-.ipynb_checkpoints/
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
 
-# Data (raw/processed price data — re-downloadable, not committed)
-data/raw/*
-data/processed/*
-!data/raw/.gitkeep
-!data/processed/.gitkeep
+# Data (raw/processed price data — re-downloadable via `python -m src.data.fetch`, not committed)
+data/raw/
+data/processed/
 
-# Outputs — 커밋함 (인턴 제출용: 결과 차트/리포트는 GitHub에서 바로 보여야 함)
+# Outputs — only figures/ and reports/ (the actual results) are committed
+outputs/*
+!outputs/figures/
+!outputs/reports/
 
 # Env
 .env

@@ -99,6 +99,55 @@ def plot_cumulative_returns(portfolio_cum_returns: dict, out_path: Path) -> None
     plt.close(fig)
 
 
+def plot_sharpe_by_period(backtest_by_period: dict, out_path: Path) -> None:
+    """포트폴리오별 Sharpe 비율을 구간(전체/전반부/후반부)별로 나란히 비교하는 막대그래프.
+
+    backtest_by_period: {"Full period": df, "First half": df, "Second half": df} 형태.
+    각 df는 run_backtest()의 반환값(인덱스=포트폴리오, "Sharpe" 컬럼 포함)이어야 한다.
+    이 프로젝트의 핵심 발견(구간에 따라 순위가 뒤집힘)을 한 그림으로 보여준다.
+    """
+    period_colors = dict(zip(backtest_by_period.keys(), _CATEGORICAL_COLORS))
+    portfolios = list(next(iter(backtest_by_period.values())).index)
+
+    n_periods = len(backtest_by_period)
+    bar_width = 0.8 / n_periods
+    x = range(len(portfolios))
+
+    fig, ax = plt.subplots(figsize=(9, 5), facecolor="#fcfcfb")
+    ax.set_facecolor("#fcfcfb")
+
+    for i, (period_name, df) in enumerate(backtest_by_period.items()):
+        offsets = [xi + (i - (n_periods - 1) / 2) * bar_width for xi in x]
+        values = df.loc[portfolios, "Sharpe"].values
+        bars = ax.bar(offsets, values, width=bar_width * 0.92, color=period_colors[period_name], label=period_name)
+        for rect, value in zip(bars, values):
+            ax.annotate(
+                f"{value:.2f}",
+                xy=(rect.get_x() + rect.get_width() / 2, value),
+                xytext=(0, 2 if value >= 0 else -10),
+                textcoords="offset points",
+                ha="center",
+                fontsize=7.5,
+                color="#52514e",
+            )
+
+    ax.axhline(0, color="#c3c2b7", linewidth=1)
+    ax.set_xticks(list(x))
+    ax.set_xticklabels(portfolios)
+    ax.set_title("Sharpe Ratio by Portfolio — Full Period vs. Sub-Periods", fontsize=12, loc="left", color="#0b0b0b")
+    ax.set_ylabel("Sharpe ratio", fontsize=10, color="#52514e")
+    ax.grid(True, axis="y", linewidth=0.5, color="#e1e0d9")
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.spines[["left", "bottom"]].set_color("#c3c2b7")
+    ax.tick_params(colors="#898781", labelsize=9)
+    ax.legend(loc="upper left", frameon=False, fontsize=9, ncol=3)
+
+    fig.tight_layout()
+    Path(out_path).parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=150)
+    plt.close(fig)
+
+
 def plot_risk_return_scatter(backtest_results: pd.DataFrame, out_path: Path) -> None:
     """포트폴리오별 변동성(x) 대비 CAGR(y) 산점도. Sharpe가 가장 높은 지점을 한눈에 보여준다."""
     fig, ax = plt.subplots(figsize=(7, 5.5), facecolor="#fcfcfb")
